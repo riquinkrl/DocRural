@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DocRural • Conferência do cadastro</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<noscript>Ative o JavaScript no navegador para usar o prototipo.</noscript>
+<header>
+<small>DocRural / Protótipo acadêmico</small>
+<h1>Confira os dados.<br>Entenda o que precisa de atenção.</h1>
+<p>Apoio à preparação da retificação do CAR, com conferência documental e uma checagem espacial simples.</p>
+</header>
+<main>
+<div class="bar">
+<span class="tag">Funciona sem internet</span>
+<span class="tag">Exemplos fictícios</span>
+<span class="tag">Dados processados neste navegador</span>
+</div>
+<div class="bar">
+<label for="exemplo" class="sr-only">Escolher exemplo</label>
+<select id="exemplo">
+<option value="pendencias">Exemplo com pendências</option>
+<option value="sem_alertas">Exemplo sem alertas nos testes</option>
+<option value="invalido">Exemplo com perímetro inválido</option>
+</select>
+<button id="carregar">Carregar exemplo</button>
+<label class="file" for="arquivo">Abrir caso JSON</label>
+<input id="arquivo" type="file" accept=".json,application/json" class="sr-only">
+</div>
+<p id="origem-caso" class="muted">Exemplo didático; nenhum cadastro foi consultado.</p>
+<div class="grid">
+<section>
+<div class="card">
+<h2>1. Informe e confira o texto</h2>
+<p class="muted">Cole um texto transcrito com os rótulos abaixo. A extração usa regras; fotos e PDFs não são lidos nesta versão.</p>
+<label for="texto">Texto do documento</label>
+<textarea id="texto" rows="7" spellcheck="false">
+</textarea>
+<div class="actions">
+<button id="extrair">Extrair campos do texto</button>
+</div>
+<div class="fields" id="campos">
+</div>
+<label class="check">
+<input id="confirmar" type="checkbox">
+<span>Conferi os quatro campos com o texto e ajustei o que foi necessário.</span>
+</label>
+</div>
+<div class="card">
+<h2>2. Confira os perímetros</h2>
+<p class="muted">O exemplo já contém os desenhos do imóvel e da base de comparação. Use o JSON para trocar os dados.</p>
+<svg id="mapa" viewBox="0 0 600 250" role="img" aria-label="Esquema dos perímetros do imóvel e da base. As áreas em comum também são descritas no resultado.">
+</svg>
+<div class="legend">
+<span>Imóvel</span>
+<span>Base de comparação</span>
+</div>
+<small>Esquema em longitude/latitude, sem imagem de satélite. Não representa um levantamento de campo.</small>
+<details>
+<summary>Editar os dados espaciais</summary>
+<label for="referencia">Sistema de referência</label>
+<input id="referencia" value="EPSG:4326">
+<label for="geometria">Imóvel • Feature GeoJSON</label>
+<textarea id="geometria" rows="7" spellcheck="false">
+</textarea>
+<label for="base">Base • FeatureCollection GeoJSON</label>
+<textarea id="base" rows="7" spellcheck="false">
+</textarea>
+<label for="tolerancia">Tolerância didática da diferença de área (%)</label>
+<input type="number" id="tolerancia" value="5" min="0" max="100" step="0.1">
+<small>5% é um parâmetro do exemplo, sem valor normativo.</small>
+</details>
+<div class="actions">
+<button id="analisar" class="primary">Verificar dados e perímetros</button>
+</div>
+<p id="erro" role="alert">
+</p>
+</div>
+</section>
+<section>
+<div class="card" id="resultado" aria-live="polite">
+<h2>3. Veja o que precisa de atenção</h2>
+<p class="muted" id="orientacao">Confira os campos, marque a confirmação e clique em “Verificar dados e perímetros”.</p>
+<div id="conteudo">
+</div>
+<div class="actions">
+<button id="baixar" disabled>Baixar relatório JSON</button>
+<button id="salvar" disabled>Baixar caso revisado</button>
+</div>
+<p>
+<small>O navegador mantém os dados somente nesta sessão. Baixe o caso para preservar sua revisão.</small>
+</p>
+</div>
+<div class="card">
+<h2>Como este recorte ajuda</h2>
+<p>O técnico reúne os dados, confere sua origem e recebe indicações do que precisa ser revisado antes de preparar uma correção.</p>
+<div class="note">O resultado é uma triagem didática. A aprovação e o envio da retificação seguem os canais oficiais.</div>
+<h3>O que esta versão verifica</h3>
+<ul>
+<li>Presença de quatro campos e formato da área.</li>
+<li>Fechamento e cruzamentos do perímetro simples.</li>
+<li>Diferença entre área informada e estimada.</li>
+<li>Área em comum com outros registros fornecidos.</li>
+</ul>
+<p class="muted">Aceita apenas polígonos convexos, sem buracos, em EPSG:4326 e recortes locais. APP, Reserva Legal e análise ambiental completa ficam fora deste protótipo.</p>
+</div>
+</section>
+</div>
+</main>
+<footer>DocRural MVP • Código aberto (MIT) • Trabalho acadêmico • Sem integração com SICAR/MIR nesta versão. O mapa e os dados dos exemplos são fictícios.</footer>
+<!-- Motor compartilhado com o script de terminal. -->
+<script src="./motor.js">
+</script>
+<script>
+// Dados ficticios incorporados para demonstracao sem servidor.
+const EXEMPLOS={"pendencias":{"texto":"DOCUMENTO FICTÍCIO PARA DEMONSTRAÇÃO\nImóvel: Sítio Esperança (fictício)\nMunicípio: Piripiri\nUF: PI\nÁrea (ha): 25,00\n","sistema_referencia":"EPSG:4326","imovel":{"type":"Feature","properties":{"id":"IMOVEL-DEMO-01"},"geometry":{"type":"Polygon","coordinates":[[[-41.72,-4.28],[-41.716,-4.28],[-41.716,-4.276000000000001],[-41.72,-4.276000000000001],[-41.72,-4.28]]]}},"base":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"BASE-DEMO-02"},"geometry":{"type":"Polygon","coordinates":[[[-41.717,-4.279],[-41.713,-4.279],[-41.713,-4.275],[-41.717,-4.275],[-41.717,-4.279]]]}},{"type":"Feature","properties":{"id":"BASE-DEMO-03"},"geometry":{"type":"Polygon","coordinates":[[[-41.7,-4.28],[-41.696000000000005,-4.28],[-41.696000000000005,-4.276000000000001],[-41.7,-4.276000000000001],[-41.7,-4.28]]]}}]},"revisao_confirmada":true,"tolerancia_percentual":5},"sem_alertas":{"texto":"DOCUMENTO FICTÍCIO PARA DEMONSTRAÇÃO\nImóvel: Sítio Esperança (fictício)\nMunicípio: Piripiri\nUF: PI\nÁrea (ha): 19,727835\n","sistema_referencia":"EPSG:4326","imovel":{"type":"Feature","properties":{"id":"IMOVEL-DEMO-01"},"geometry":{"type":"Polygon","coordinates":[[[-41.72,-4.28],[-41.716,-4.28],[-41.716,-4.276000000000001],[-41.72,-4.276000000000001],[-41.72,-4.28]]]}},"base":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"BASE-DEMO-03"},"geometry":{"type":"Polygon","coordinates":[[[-41.7,-4.28],[-41.696000000000005,-4.28],[-41.696000000000005,-4.276000000000001],[-41.7,-4.276000000000001],[-41.7,-4.28]]]}}]},"revisao_confirmada":true,"tolerancia_percentual":5},"invalido":{"texto":"DOCUMENTO FICTÍCIO PARA DEMONSTRAÇÃO\nImóvel: Sítio Esperança (fictício)\nMunicípio: Piripiri\nUF: PI\nÁrea (ha): 25,00\n","sistema_referencia":"EPSG:4326","imovel":{"type":"Feature","properties":{"id":"IMOVEL-DEMO-01"},"geometry":{"type":"Polygon","coordinates":[[[-41.72,-4.28],[-41.716,-4.276000000000001],[-41.716,-4.28],[-41.72,-4.276000000000001],[-41.72,-4.28]]]}},"base":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"BASE-DEMO-02"},"geometry":{"type":"Polygon","coordinates":[[[-41.717,-4.279],[-41.713,-4.279],[-41.713,-4.275],[-41.717,-4.275],[-41.717,-4.279]]]}},{"type":"Feature","properties":{"id":"BASE-DEMO-03"},"geometry":{"type":"Polygon","coordinates":[[[-41.7,-4.28],[-41.696000000000005,-4.28],[-41.696000000000005,-4.276000000000001],[-41.7,-4.276000000000001],[-41.7,-4.28]]]}}]},"revisao_confirmada":true,"tolerancia_percentual":5}};
+
+// Controles e eventos da interface. As regras de analise estao em motor.js.
+const nomes={imovel:'Nome do imóvel',municipio:'Município',uf:'UF',area_ha:'Área declarada (ha)'};
+const $=id=>document.getElementById(id);
+let relatorio=null,casoAtual=null;
+for(const [chave,rotulo] of Object.entries(nomes)) {
+  const div=document.createElement('div'),label=document.createElement('label'),input=document.createElement('input'),origem=document.createElement('small');
+  label.htmlFor='campo-'+chave;label.textContent=rotulo;input.id=label.htmlFor;input.autocomplete='off';origem.id='fonte-'+chave;origem.className='source';input.setAttribute('aria-describedby',origem.id);div.append(label,input,origem);$('campos').append(div);
+}
+function limparResultado(){relatorio=null;casoAtual=null;$('baixar').disabled=true;$('salvar').disabled=true;$('conteudo').replaceChildren();$('orientacao').textContent='Os dados mudaram. Execute a verificação para atualizar o resultado.';$('erro').textContent='';}
+function extrair(){const campos=DocRural.extrair($('texto').value);for(const [chave,campo] of Object.entries(campos)){$('campo-'+chave).value=campo.valor??'';$('fonte-'+chave).textContent=campo.origem.join(' | ')||'Campo não localizado.';}$('confirmar').checked=false;limparResultado();}
+function carregar(caso){$('texto').value=caso.texto||'';$('geometria').value=JSON.stringify(caso.imovel??null,null,2);$('base').value=JSON.stringify(caso.base??null,null,2);$('referencia').value=caso.sistema_referencia||'';$('tolerancia').value=caso.tolerancia_percentual??5;extrair();for(const chave of Object.keys(nomes)){if(caso.revisao && Object.hasOwn(caso.revisao,chave))$('campo-'+chave).value=caso.revisao[chave]??'';}desenhar();}
+function pegarCaso(){const revisao={};for(const chave of Object.keys(nomes))revisao[chave]=$('campo-'+chave).value;return {texto:$('texto').value,revisao,revisao_confirmada:$('confirmar').checked,sistema_referencia:$('referencia').value.trim(),tolerancia_percentual:Number($('tolerancia').value),imovel:JSON.parse($('geometria').value),base:JSON.parse($('base').value)};}
+function desenhar(){const svg=$('mapa');svg.replaceChildren();let features=[];try{const imovel=JSON.parse($('geometria').value),base=JSON.parse($('base').value);for(const f of base?.features||[]){try{features.push({p:DocRural.lerPoligono(f),classe:'poligono-base',id:f.properties?.id||'Base'});}catch{}}try{features.push({p:DocRural.lerPoligono(imovel),classe:'poligono-imovel',id:'Imóvel'});}catch{}}catch{return;}if(!features.length)return;const pontos=features.flatMap(f=>f.p),xs=pontos.map(p=>p[0]),ys=pontos.map(p=>p[1]);const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);const escala=Math.min(550/(maxX-minX||1),200/(maxY-minY||1));for(const f of features){const pol=document.createElementNS('http://www.w3.org/2000/svg','polygon');pol.setAttribute('points',f.p.map(p=>(25+(p[0]-minX)*escala)+','+(225-(p[1]-minY)*escala)).join(' '));pol.setAttribute('class','poligono '+f.classe);const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent=f.id;pol.append(title);svg.append(pol);}}
+const numero=v=>v===null?'Não calculada':v.toLocaleString('pt-BR',{maximumFractionDigits:4});
+function bloco(texto,classe='item'){const div=document.createElement('div');div.className=classe;const p=document.createElement('p');p.textContent=texto;div.append(p);$('conteudo').append(div);}
+$('analisar').onclick=()=>{try{limparResultado();casoAtual=pegarCaso();relatorio=DocRural.analisar(casoAtual);desenhar();$('orientacao').textContent='Resultado limitado aos dados fornecidos.';const titulo=document.createElement('p');titulo.className='status';titulo.textContent={inconclusivo:'Há etapas que precisam ser concluídas',pendencias_identificadas:'Há dados para revisar',sem_alertas_nos_testes_executados:'Sem alertas nos testes executados'}[relatorio.status];$('conteudo').append(titulo);const metricas=document.createElement('div');metricas.className='metrics';for(const [valor,label] of [[numero(relatorio.area_estimada_ha),'hectares • área estimada'],[relatorio.sobreposicoes.length,'registro(s) com área em comum']]){const d=document.createElement('div');d.className='metric';const s=document.createElement('strong'),l=document.createElement('span');s.textContent=valor;l.textContent=label;d.append(s,l);metricas.append(d);}$('conteudo').append(metricas);for(const p of relatorio.pendencias)bloco(p.mensagem);for(const msg of relatorio.inconclusivos)bloco(msg,'item info');for(const s of relatorio.sobreposicoes)bloco('Registro '+s.id+': '+numero(s.area_ha)+' ha em comum ('+numero(s.percentual_do_imovel)+'% do imóvel).','item info');if(!relatorio.pendencias.length&&!relatorio.inconclusivos.length)bloco('As verificações implementadas não apontaram problemas. Confira os demais requisitos do atendimento oficial.','item info');bloco(relatorio.aviso,'note');$('baixar').disabled=false;$('salvar').disabled=false;}catch(e){$('erro').textContent='Não foi possível verificar: '+e.message;}};
+function baixar(nome,obj){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('baixar').onclick=()=>relatorio&&baixar('docrural_relatorio.json',relatorio);$('salvar').onclick=()=>casoAtual&&baixar('docrural_caso_revisado.json',casoAtual);
+$('carregar').onclick=()=>{carregar(EXEMPLOS[$('exemplo').value]);$('origem-caso').textContent='Exemplo didático; nenhum cadastro foi consultado.';};$('extrair').onclick=extrair;
+$('arquivo').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>2000000)throw new Error('Use um arquivo de até 2 MB.');carregar(JSON.parse((await f.text()).replace(/^\uFEFF/,'')));$('origem-caso').textContent='Caso importado: '+f.name+'. A origem dos dados depende do arquivo fornecido.';}catch(erro){$('erro').textContent=erro.message;}e.target.value='';};
+$('texto').oninput=()=>{for(const chave of Object.keys(nomes)){$('campo-'+chave).value='';$('fonte-'+chave).textContent='Texto alterado: extraia os campos novamente.';}$('confirmar').checked=false;limparResultado();};
+for(const chave of Object.keys(nomes))$('campo-'+chave).oninput=()=>{$('confirmar').checked=false;limparResultado();};
+for(const id of ['base','geometria','referencia','tolerancia'])$(id).oninput=limparResultado;$('confirmar').onchange=limparResultado;
+carregar(EXEMPLOS.pendencias);
+</script>
+</body>
+</html>
