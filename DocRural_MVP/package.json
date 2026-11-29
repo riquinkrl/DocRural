@@ -1,0 +1,9 @@
+{
+  "name": "docrural-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prototipo academico offline para conferencia documental e triagem espacial do CAR",
+  "license": "MIT",
+  "engines": {"node": ">=18"},
+  "scripts": {"test": "node --test testes.test.js", "demo": "node analisar.js exemplos/caso_pendencias.json"}
+}
