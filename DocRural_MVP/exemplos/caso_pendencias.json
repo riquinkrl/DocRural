@@ -1,0 +1,110 @@
+{
+  "texto": "DOCUMENTO FICTÍCIO PARA DEMONSTRAÇÃO\nImóvel: Sítio Esperança (fictício)\nMunicípio: Piripiri\nUF: PI\nÁrea (ha): 25,00\n",
+  "sistema_referencia": "EPSG:4326",
+  "imovel": {
+    "type": "Feature",
+    "properties": {
+      "id": "IMOVEL-DEMO-01"
+    },
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            -41.72,
+            -4.28
+          ],
+          [
+            -41.716,
+            -4.28
+          ],
+          [
+            -41.716,
+            -4.276000000000001
+          ],
+          [
+            -41.72,
+            -4.276000000000001
+          ],
+          [
+            -41.72,
+            -4.28
+          ]
+        ]
+      ]
+    }
+  },
+  "base": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "BASE-DEMO-02"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -41.717,
+                -4.279
+              ],
+              [
+                -41.713,
+                -4.279
+              ],
+              [
+                -41.713,
+                -4.275
+              ],
+              [
+                -41.717,
+                -4.275
+              ],
+              [
+                -41.717,
+                -4.279
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "BASE-DEMO-03"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -41.7,
+                -4.28
+              ],
+              [
+                -41.696000000000005,
+                -4.28
+              ],
+              [
+                -41.696000000000005,
+                -4.276000000000001
+              ],
+              [
+                -41.7,
+                -4.276000000000001
+              ],
+              [
+                -41.7,
+                -4.28
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "revisao_confirmada": true,
+  "tolerancia_percentual": 5
+}
