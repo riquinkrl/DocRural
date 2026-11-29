@@ -1,0 +1,10 @@
+# Resultados gerados pelas análises
+resultado/
+resultado_*/
+
+# Dependências, caso sejam adicionadas
+node_modules/
+
+# Arquivos automáticos do sistema
+.DS_Store
+Thumbs.db
