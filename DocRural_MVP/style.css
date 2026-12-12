@@ -355,3 +355,112 @@ footer {
   fill: #167b55;
   stroke: #167b55;
 }
+
+[hidden] {
+  display: none !important;
+}
+.modos button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+#dossie.modo-proprietario {
+  grid-template-columns: minmax(0, 780px);
+}
+#dossie > section {
+  min-width: 0;
+}
+#erro-analise {
+  color: #8a2424;
+  font-weight: 600;
+}
+#erro:empty, #erro-analise:empty {
+  display: none;
+}
+.identificacao {
+  display: grid;
+  grid-template-columns: minmax(100px, .9fr) minmax(0, 1.4fr);
+  gap: 6px 14px;
+  margin: 12px 0;
+}
+.identificacao dt {
+  font-weight: 600;
+}
+.identificacao dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.pendencia {
+  border: 1px solid var(--line);
+  border-left: 4px solid #b77b1a;
+  border-radius: 9px;
+  margin: 14px 0;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.pendencia h3, .pendencia h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.pendencia p:last-child {
+  margin-bottom: 0;
+}
+.selo {
+  display: inline-block;
+  margin: 0;
+  padding: 2px 8px;
+  background: #fff2d7;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.quebras {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#estado-revisao {
+  font-size: 13px;
+}
+.poligono-comum {
+  fill: #8644b2;
+  fill-opacity: .65;
+  stroke: #67358e;
+}
+.legend span:nth-child(2)::before {
+  background: #e1ad51;
+}
+.legend span#legenda-comum::before {
+  background: #8644b2;
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  body {
+    background: white;
+    color: black;
+    font-size: 11pt;
+  }
+  header, footer, main > :not(#dossie), #entrada-tecnica,
+  #resultado > :not(#resumo-proprietario) {
+    display: none !important;
+  }
+  main, #dossie, #dossie.modo-proprietario, #resultado {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  #resumo-proprietario[hidden] {
+    display: block !important;
+  }
+  #resumo-proprietario > h3 {
+    margin-top: 0;
+    font-size: 17pt;
+  }
+  #resumo-proprietario .pendencia {
+    break-inside: avoid;
+  }
+}
